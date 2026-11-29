@@ -6,3 +6,18 @@ Web-app per segnare i punti delle partite di backgammon, tenere lo storico delle
 - I dati restano sul dispositivo (localStorage) e, se collegato, si sincronizzano con un file JSON in un repo GitHub privato (token fine-grained, Contents read/write). Le modifiche da più dispositivi vengono unite.
 - "Invia giornata" condivide un file `giornata_AAAA-MM-GG.txt` (JSON) via WhatsApp/email, importabile nel registro.
 - Installabile su Android: apri la pagina in Chrome → ⋮ → "Aggiungi a schermata Home".
+
+## Backgammon Tutor (cartella `gioca/`)
+
+Gioco di backgammon contro il computer, con tutor: <https://csdelvai-git.github.io/backgammon/gioca/>
+
+- Il motore è [GNU Backgammon](https://www.gnu.org/software/gnubg/) compilato in WebAssembly ([gnubg-web](https://github.com/hwatheod/gnubg-web)): gira nel browser, anche offline, senza server.
+- Avversario a cinque livelli, ciascuno con un rating stile FIBS stimato misurandone gli errori contro gnubg 3-ply (formula di rating di gnubg): Extreme ≈ 2040, Top ≈ 1990, Good ≈ 1860, Medium ≈ 1660, Poor ≈ 1450. A fine partita, stima del tuo rating con la stessa formula. «Nuovo match»: money (punti senza limite, regola Jacoby) oppure match a 1, 3, 5, 7, 9, 11, 13, 15, 17, 21 o 25 punti con regola Crawford; nel match bot e tutor decidono il cubo in base al punteggio.
+- Si gioca a tocchi: tocco su una pedina = la muove del primo dado (evidenziato), tocco sui dadi = inverte l'ordine o, a mossa completa, conferma. Trascinando una pedina si sceglie la destinazione. Le mosse del bot restano segnate con frecce e dadi in trasparenza, e si possono rivedere.
+- Tutor: giudica ogni tua mossa e decisione di cubo (migliore / dubbia / errore / grave errore, con l'equity persa) e mostra la classifica delle mosse con la tua evidenziata.
+- Spiega perché la migliore è meglio, con differenze misurate tra le due posizioni (tiri che ti colpiscono, punti fatti o tenuti, blocco, colpi, tiri per fare un punto chiave al turno dopo, probabilità di gnubg).
+- Dopo la tua mossa il bot aspetta il tuo «via»: intanto tocchi le mosse in classifica e le vedi sulla tavola. A fine partita, riepilogo degli errori e tasso d'errore: toccando un errore lo rivedi sulla tavola com'era, con classifica e spiegazione.
+- Il contenuto di `gioca/` è distribuito con licenza GNU GPL v3, come GNU Backgammon (vedi `gioca/motore/LEGGIMI.md`).
+- Test delle regole contro gnubg: `node gioca/test/confronto-gnubg.js 60`.
+- Prova delle spiegazioni su posizioni note: `node gioca/test/spiega-prova.js`.
+- Taratura dei livelli (qualche minuto): `node gioca/test/taratura-livelli.js 250`.
