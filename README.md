@@ -18,6 +18,7 @@ Gioco di backgammon contro il computer, con tutor: <https://csdelvai-git.github.
 - Spiega perché la migliore è meglio, con differenze misurate tra le due posizioni (tiri che ti colpiscono, punti fatti o tenuti, blocco, colpi, tiri per fare un punto chiave al turno dopo, probabilità di gnubg).
 - Dopo la tua mossa il bot aspetta il tuo «via»: intanto tocchi le mosse in classifica e le vedi sulla tavola. A fine partita, riepilogo degli errori e tasso d'errore: toccando un errore lo rivedi sulla tavola com'era, con classifica e spiegazione.
 - Il contenuto di `gioca/` è distribuito con licenza GNU GPL v3, come GNU Backgammon (vedi `gioca/motore/LEGGIMI.md`).
+- **Analisi delle partite dal vivo** (`gioca/registra.html`, dalla scheda Giornata della Cassa): si inseriscono i dadi veri e le mosse di entrambi; a fine partita gnubg mostra errori, tasso d'errore e rating stimato di ciascuno, con la revisione mossa per mossa, e il risultato si aggiunge alla giornata (con il collegamento 📊 all'analisi). Le analisi restano nel dispositivo che ha registrato la partita (IndexedDB).
 - Test delle regole contro gnubg: `node gioca/test/confronto-gnubg.js 60`.
 - Prova delle spiegazioni su posizioni note: `node gioca/test/spiega-prova.js`.
 - Taratura dei livelli (qualche minuto): `node gioca/test/taratura-livelli.js 250`.
