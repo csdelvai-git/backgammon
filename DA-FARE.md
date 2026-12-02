@@ -1,12 +1,8 @@
 # Da fare
 
-## Urgente
+## Dopo la separazione del Tutor (2026-12-03)
 
-- **Separare il Tutor dalla Cassa.** Oggi il Tutor è a `csdelvai-git.github.io/backgammon/gioca/`: togliendo `/gioca` dall'indirizzo si arriva alla Cassa.
-  I dati della Cassa non sono esposti: restano nel browser e la sincronizzazione col repo privato `backgammon-dati` richiede il token. Si vede però che la Cassa esiste.
-  Idea: spostare il Tutor in un repo e in un indirizzo suoi (es. `csdelvai-git.github.io/backgammon-tutor/`), tenendo nella Cassa il collegamento all'analisi delle partite dal vivo (`registra.html`). Poi aggiornare i link già dati agli amici e le app installate.
+- Mandare agli amici il nuovo indirizzo del Tutor, <https://csdelvai-git.github.io/backgammon-tutor/>, e reinstallare l'app dove serve: chi apre la vecchia app vede una pagina che spiega come fare. Elo e partita in corso restano, perché il dominio è lo stesso.
+- Quando nessuno usa più il vecchio indirizzo: togliere la cartella `gioca/` (reindirizzamenti). Finché c'è, togliendo `/gioca` dall'indirizzo si arriva ancora alla Cassa.
 
-## Idee
-
-- **Client per FIBS** (fibs.com, porta 4321, protocollo CLIP). Serve un piccolo proxy WebSocket ↔ telnet. Tutor solo a partita finita (durante un match vero sarebbe barare); rating FIBS reale accanto a quello stimato. Prima verificare che il server sia ancora attivo (dalla rete aziendale è bloccato).
-- **Elo: storici e analisi** sui dati esportati (andamento per livello, per lunghezza del match, errori nel tempo).
+Le idee per il Tutor (client FIBS, storici dell'Elo) sono in `DA-FARE.md` del repo backgammon-tutor.

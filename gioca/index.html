@@ -1,140 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f4d3a">
-<title>Backgammon Tutor</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icona-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="stile.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backgammon Tutor: nuovo indirizzo</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1f4d3a; color: #f4efe3; font: 17px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 26rem; padding: 1.5rem; text-align: center; }
+  a.bottone { display: inline-block; margin: .8rem 0 1.2rem; padding: .7rem 1.4rem; border-radius: .6rem; background: #f4efe3; color: #1f4d3a; font-weight: 600; text-decoration: none; }
+  code { word-break: break-all; }
+  .nota { font-size: .9rem; opacity: .8; }
+</style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Backgammon Tutor</h1>
-    <div class="sub" id="sottotitolo">Carico il motore…</div>
-  </div>
-  <div class="spazio"></div>
-  <button id="btnElo" class="testata" title="Il mio Elo: andamento e storico">Elo 1500</button>
-  <button id="btnNuovoMatch" class="testata">Nuovo match</button>
-  <button id="btnImpostazioni" aria-label="Impostazioni">⚙︎</button>
-</header>
 <main>
-  <aside class="colonna-storia">
-    <section class="card">
-      <h2>Partita <span class="spazio"></span><button class="ghost" id="btnTornaPartita" hidden>Torna alla partita</button></h2>
-      <ol id="storia" class="lista-storia"></ol>
-    </section>
-  </aside>
-  <div class="colonna-tavola">
-    <div class="punteggio">
-      <span id="punteggio" class="tnum"></span>
-      <span id="pip" class="muted tnum"></span>
-    </div>
-    <svg id="tavola" viewBox="0 0 1000 640" role="img" aria-label="Tavola da backgammon"></svg>
-    <div class="azioni" id="azioni"></div>
-    <div id="messaggio" aria-live="polite"></div>
-    <div class="riga-info"><span id="info" class="muted"></span><button id="btnRivedi" class="link" hidden>↺ Rivedi la mossa del bot</button><button id="btnAuto" class="link" hidden title="Il motore finisce la partita al posto tuo (mosse e cubo) a livello Extreme; puoi fermarlo quando vuoi">🤖 Finisci in automatico</button></div>
-  </div>
-  <div class="colonna-tutor">
-    <section class="card" id="cardTutor">
-      <h2>Tutor <span class="spazio"></span><button class="ghost" id="btnSuggerimento">💡 Suggerimento</button></h2>
-      <div id="tutor"><p class="vuoto">Qui vedrai il giudizio sulle tue mosse e sulle decisioni del cubo.</p></div>
-    </section>
-    <section class="card" id="cardSuggerimento" hidden>
-      <h2 id="titoloSuggerimento">Suggerimento</h2>
-      <div id="suggerimento"></div>
-    </section>
-  </div>
+  <h1>Backgammon Tutor ha un nuovo indirizzo</h1>
+  <p><code>csdelvai-git.github.io/backgammon-tutor/</code></p>
+  <a class="bottone" id="vai" href="/backgammon-tutor/">Apri il Tutor</a>
+  <p class="nota" id="app" hidden>Se l'avevi installato come app: aprilo dal nuovo indirizzo, aggiungilo di nuovo alla schermata Home e poi togli questa icona. Il tuo Elo e la partita in corso restano.</p>
 </main>
-
-<dialog id="dlgImpostazioni">
-  <form method="dialog">
-    <div class="corpo">
-      <h3>Impostazioni</h3>
-      <label class="f" for="impLivello">Livello dell'avversario</label>
-      <select id="impLivello"></select>
-      <p class="nota" style="margin-top:6px">Rating stile FIBS (l'Elo del backgammon: 1500 = giocatore medio), stimato misurando gli errori di ogni livello contro gnubg a 3-ply.</p>
-      <label class="check"><input type="checkbox" id="impTutor"> Il tutor valuta le mie mosse e i miei cubi</label>
-      <label class="check"><input type="checkbox" id="impPausa"> Dopo la mia mossa aspetta il mio «via» prima che giochi il bot</label>
-      <label class="check"><input type="checkbox" id="impStorico"> Mostra la lista delle mosse a sinistra (solo su schermi larghi)</label>
-      <p class="nota">Il livello si può cambiare anche a match in corso; money o match si scelgono con «Nuovo match». Il motore è
-        <a href="https://www.gnu.org/software/gnubg/" target="_blank" rel="noopener">GNU Backgammon</a>
-        compilato per il browser (<a href="https://github.com/hwatheod/gnubg-web" target="_blank" rel="noopener">gnubg-web</a>),
-        software libero con licenza GPL v3: vedi <a href="motore/LEGGIMI.md" target="_blank">motore/LEGGIMI.md</a>.</p>
-    </div>
-    <div class="piede">
-      <button value="ok" class="primary">Fatto</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="dlgNuovo">
-  <form method="dialog">
-    <div class="corpo">
-      <h3>Nuovo match</h3>
-      <div class="seg" id="nuovoTipo">
-        <button type="button" data-t="money">Money</button>
-        <button type="button" data-t="match">Match a punti</button>
-      </div>
-      <div id="nuovoPerMatch">
-        <label class="f">Lunghezza del match</label>
-        <div class="seg punti" id="nuovoPunti"></div>
-        <p class="nota" style="margin-top:8px">Vince chi arriva per primo ai punti stabiliti. Regola Crawford: nella partita dopo che uno arriva a un punto dal traguardo non si raddoppia. Il cubo si decide in base al punteggio (tabella di equity Kazaross-XG2), quindi bot e tutor cambiano strategia rispetto al money.</p>
-      </div>
-      <div id="nuovoPerMoney">
-        <p class="nota" style="margin-top:12px">Partite indipendenti, punti senza limite. Regola Jacoby: gammon e backgammon contano solo se il cubo è stato girato.</p>
-      </div>
-      <label class="f" for="nuovoLivello">Avversario</label>
-      <select id="nuovoLivello"></select>
-    </div>
-    <div class="piede">
-      <button value="annulla" class="ghost">Annulla</button>
-      <button value="inizia" class="primary">Inizia</button>
-    </div>
-  </form>
-</dialog>
-<dialog id="dlgFine">
-  <form method="dialog">
-    <div class="corpo" id="fineCorpo"></div>
-    <div class="piede">
-      <button value="chiudi" class="ghost">Chiudi</button>
-      <button value="avanti" class="primary" id="btnAvanti">Prossima partita</button>
-    </div>
-  </form>
-</dialog>
-
-<script src="js/regole.js"></script>
-<script src="js/gnubg-parse.js"></script>
-<script src="js/spiega.js"></script>
-<script src="js/motore.js"></script>
-<dialog id="dlgElo">
-  <form method="dialog">
-    <div class="corpo">
-      <h3>Il mio Elo</h3>
-      <div id="eloCorpo"></div>
-      <label class="f" for="eloNome">Il tuo nome <span class="muted">(per il file esportato)</span></label>
-      <input id="eloNome" type="text" maxlength="40" autocomplete="nickname">
-      <div class="riga-appro" style="margin-top:12px">
-        <button type="button" class="ghost" id="eloEsporta">Esporta su file</button>
-        <button type="button" class="ghost" id="eloImporta">Importa da file</button>
-      </div>
-      <input type="file" id="eloFile" accept=".json,application/json" hidden>
-      <p class="nota" id="eloMsg" role="status" style="margin-top:8px"></p>
-      <p style="margin:4px 0 0"><button type="button" class="link" id="eloAzzera">Cancella lo storico</button></p>
-    </div>
-    <div class="piede">
-      <button value="ok" class="primary">Chiudi</button>
-    </div>
-  </form>
-</dialog>
-
-<script src="js/elo.js"></script>
-<script src="js/app.js"></script>
 <script>
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+// Vecchio indirizzo del Tutor (/backgammon/gioca/): toglie il service worker e la cache di qui
+// e manda alla stessa pagina nel nuovo indirizzo, con gli stessi parametri.
+(function () {
+  const pagina = /registra\.html$/.test(location.pathname) ? 'registra.html' : '';
+  const dove = '/backgammon-tutor/' + pagina + location.search + location.hash;
+  document.getElementById('vai').href = dove;
+  const pulizia = [];
+  if ('serviceWorker' in navigator) pulizia.push(navigator.serviceWorker.getRegistrations().then(rs =>
+    Promise.all(rs.filter(r => new URL(r.scope).pathname === '/backgammon/gioca/').map(r => r.unregister()))));
+  if (window.caches) pulizia.push(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bg-tutor-')).map(k => caches.delete(k)))));
+  const fatto = Promise.all(pulizia).catch(() => {});
+  // Aperto come app installata: si spiega come installare quella nuova. Da un link: si va direttamente.
+  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (app && !pagina) { document.getElementById('app').hidden = false; return; }
+  Promise.race([fatto, new Promise(r => setTimeout(r, 1500))]).then(() => location.replace(dove));
+})();
 </script>
 </body>
 </html>

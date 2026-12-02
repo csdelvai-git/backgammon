@@ -1,21 +1,11 @@
-// Service worker di Backgammon Tutor: funziona anche offline.
-// Il motore (file grandi, cambiano solo con una nuova versione) è servito dalla cache;
-// il resto prima dalla rete, per ricevere gli aggiornamenti.
-const CACHE = 'bg-tutor-v9'; // v9: «Finisci in automatico»
-const MOTORE = ['motore/gnubg.js', 'motore/gnubg.wasm', 'motore/gnubg.data', 'motore/worker.js'];
-const APP = ['./', 'index.html', 'registra.html', 'stile.css', 'manifest.json', 'icona-192.png', 'icona-512.png', 'js/regole.js', 'js/gnubg-parse.js', 'js/spiega.js', 'js/motore.js', 'js/registra.js', 'js/elo.js', 'js/app.js'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll([...APP, ...MOTORE].map(u => new Request(u, { cache: 'reload' }))))); self.skipWaiting(); });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bg-tutor-') && k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
-});
-self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (/\/motore\/gnubg\.(js|wasm|data)$/.test(url.pathname)) {
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-    return;
-  }
-  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { const copia = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copia)); return r; })
-    .catch(() => caches.match(e.request, { ignoreSearch: true })));
-});
+// Il Tutor si è spostato su /backgammon-tutor/. Questo service worker prende il posto di quello
+// vecchio di /backgammon/gioca/, ne cancella le cache («bg-tutor-…»), si toglie e ricarica le pagine
+// aperte, che così ricevono dalla rete il reindirizzamento al nuovo indirizzo.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const ks = await caches.keys();
+  await Promise.all(ks.filter(k => k.startsWith('bg-tutor-')).map(k => caches.delete(k)));
+  await self.registration.unregister();
+  const pagine = await self.clients.matchAll({ type: 'window' });
+  pagine.forEach(p => p.navigate(p.url));
+})()));

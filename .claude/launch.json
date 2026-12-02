@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1"],
       "port": 8766
+    },
+    {
+      "name": "pages",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-c", "import functools, http.server, os, tempfile\n# Cassa e Tutor (../Backgammon_Tutor) agli stessi indirizzi di GitHub Pages: /backgammon/ e /backgammon-tutor/\nd = tempfile.mkdtemp()\nos.symlink(os.getcwd(), os.path.join(d, 'backgammon'))\nos.symlink(os.path.abspath('../Backgammon_Tutor'), os.path.join(d, 'backgammon-tutor'))\nhttp.server.test(HandlerClass=functools.partial(http.server.SimpleHTTPRequestHandler, directory=d), port=8768, bind='127.0.0.1')"],
+      "port": 8768
     }
   ]
 }

@@ -121,6 +121,9 @@ nav button.on{color:var(--felt2);font-weight:650}
 <script>
 /* ===================== Dati ===================== */
 const KEY = 'bg_cassa_v1';
+// Analisi delle partite dal vivo: sta nel Backgammon Tutor (repo backgammon-tutor), stessa origine
+// (csdelvai-git.github.io), quindi legge e scrive questo stesso localStorage.
+const REGISTRA = '/backgammon-tutor/registra.html';
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const todayISO = () => new Date().toISOString().slice(0,10);
 const DEFAULT = () => ({
@@ -220,7 +223,7 @@ function vSessione(){
       <span><b>${esc(name(g.winner))}</b> +${g.points}
       <span class="small muted"> · ${TIPI.find(t=>t[0]===g.tipo)?.[1]||''}${g.cubo>1?' · cubo '+g.cubo:''}</span></span>
       <span class="small muted" style="margin-left:auto">#${s.games.length-i}</span>
-      ${g.analisi ? `<a class="x" href="gioca/registra.html?partita=${encodeURIComponent(g.analisi)}" title="Analisi della partita" style="margin-left:0;text-decoration:none">📊</a>` : ''}
+      ${g.analisi ? `<a class="x" href="${REGISTRA}?partita=${encodeURIComponent(g.analisi)}" title="Analisi della partita" style="margin-left:0;text-decoration:none">📊</a>` : ''}
       <button class="x" style="margin-left:0" data-act="delGame" data-id="${g.id}" aria-label="Elimina">✕</button></li>`).join('');
   return `
   <div class="card">
@@ -284,7 +287,7 @@ function vStorico(){
       </summary>
       <div class="body">
         <p class="small" style="margin:0 0 8px">${r.loser ? `Vince <b>${esc(name(r.winner))}</b> di ${r.pts} punti · ${esc(name(r.loser))} versa ${eur(r.euro)} (${eur(s.euroPerPoint)}/punto)` : 'Parità'}</p>
-        <ul class="list small">${s.games.map((g,i)=>`<li><span class="dot ${g.winner}"></span>#${i+1} ${esc(name(g.winner))} +${g.points}<span class="muted">${g.cubo>1?' · cubo '+g.cubo:''}${g.tipo>1?' · '+TIPI[g.tipo-1][1]:''}</span>${g.analisi ? `<a href="gioca/registra.html?partita=${encodeURIComponent(g.analisi)}" style="margin-left:auto;text-decoration:none">📊 analisi</a>` : ''}</li>`).join('')}</ul>
+        <ul class="list small">${s.games.map((g,i)=>`<li><span class="dot ${g.winner}"></span>#${i+1} ${esc(name(g.winner))} +${g.points}<span class="muted">${g.cubo>1?' · cubo '+g.cubo:''}${g.tipo>1?' · '+TIPI[g.tipo-1][1]:''}</span>${g.analisi ? `<a href="${REGISTRA}?partita=${encodeURIComponent(g.analisi)}" style="margin-left:auto;text-decoration:none">📊 analisi</a>` : ''}</li>`).join('')}</ul>
         <div class="row small muted" style="margin-top:10px">Data
           <input type="date" class="histDate" data-id="${s.id}" value="${s.date}" style="width:auto;padding:6px 8px"></div>
         <div class="row" style="margin-top:10px;flex-wrap:wrap">
@@ -390,7 +393,7 @@ const num = id => { const v = parseFloat(String(document.getElementById(id).valu
 const findS = id => state.sessions.find(s => s.id === id);
 
 const actions = {
-  analizza(){ const s = openSession(); location.href = 'gioca/registra.html' + (s ? '?giornata=' + encodeURIComponent(s.id) : ''); },
+  analizza(){ const s = openSession(); location.href = REGISTRA + (s ? '?giornata=' + encodeURIComponent(s.id) : ''); },
   newSession(){ state.sessions.push({ id:uid(), date: document.getElementById('nDate').value || todayISO(), euroPerPoint: num('nEur'), closed:false, paid:false, games:[] }); ui.winner=null; save(); },
   who(el){ ui.winner = el.dataset.k; },
   tipo(el){ ui.tipo = +el.dataset.v; },
@@ -522,7 +525,7 @@ async function sync(manual, attempt = 0){
   } finally { syncing = false; paintSync(); }
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && meta.dirty) sync(); });
-// Il registratore delle partite (gioca/registra.html) aggiunge partite alla giornata scrivendo nello stesso
+// Il registratore delle partite (REGISTRA, nel Tutor) aggiunge partite alla giornata scrivendo nello stesso
 // localStorage: quando si torna qui (anche con "indietro") si rileggono i dati, poi si sincronizza.
 function ricarica(){ state = load(); snapshot(); meta = readLS(METAKEY) || meta; render(); paintSync(); if (meta.dirty) sync(); }
 window.addEventListener('pageshow', e => { if (e.persisted) ricarica(); });

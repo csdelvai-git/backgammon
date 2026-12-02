@@ -7,22 +7,11 @@ Web-app per segnare i punti delle partite di backgammon, tenere lo storico delle
 - "Invia giornata" condivide un file `giornata_AAAA-MM-GG.txt` (JSON) via WhatsApp/email, importabile nel registro.
 - Installabile su Android: apri la pagina in Chrome → ⋮ → "Aggiungi a schermata Home".
 
-## Backgammon Tutor (cartella `gioca/`)
+## Backgammon Tutor e analisi delle partite dal vivo
 
-Gioco di backgammon contro il computer, con tutor: <https://csdelvai-git.github.io/backgammon/gioca/>
+Il Tutor (gioco contro gnubg con tutor) è in un repo a parte: [csdelvai-git/backgammon-tutor](https://github.com/csdelvai-git/backgammon-tutor), pubblicato su <https://csdelvai-git.github.io/backgammon-tutor/>.
 
-- Il motore è [GNU Backgammon](https://www.gnu.org/software/gnubg/) compilato in WebAssembly ([gnubg-web](https://github.com/hwatheod/gnubg-web)): gira nel browser, anche offline, senza server.
-- Avversario a cinque livelli, ciascuno con un rating stile FIBS stimato misurandone gli errori contro gnubg 3-ply (formula di rating di gnubg): Extreme ≈ 2040, Top ≈ 1990, Good ≈ 1860, Medium ≈ 1660, Poor ≈ 1450. A fine partita, stima del tuo rating con la stessa formula. «Nuovo match»: money (punti senza limite, regola Jacoby) oppure match a 1, 3, 5, 7, 9, 11, 13, 15, 17, 21 o 25 punti con regola Crawford; nel match bot e tutor decidono il cubo in base al punteggio.
-- A partita finita, nel riesame di ogni decisione: analisi più profonda a 3-ply e rollout (144 partite troncate a 10 mosse, annullabile), sia per le mosse sia per il cubo. Per i rollout il motore ha una piccola modifica rispetto a gnubg-web (`gioca/motore/rollout-web.patch`).
-- **Il mio Elo** (pulsante «Elo» in alto): rating personale stile FIBS aggiornato a ogni match finito (nel money a ogni partita, come match a 1 punto) contro il rating stimato del livello del bot, con esperienza come su FIBS; storico con grafico, rating stimato dagli errori di ogni match, esporta/importa su file JSON (le voci si uniscono senza doppioni e il rating si ricalcola in ordine di data). Resta nel browser.
-- Sugli schermi larghi, lista delle mosse a sinistra: clic su una riga per rivedere quel momento, frecce per scorrere, Esc per tornare alla partita.
-- Si gioca a tocchi: tocco su una pedina = la muove del primo dado (evidenziato), tocco sui dadi = inverte l'ordine o, a mossa completa, conferma. Trascinando una pedina si sceglie la destinazione. Le mosse del bot restano segnate con frecce e dadi in trasparenza, e si possono rivedere.
-- «🤖 Finisci in automatico»: il motore gioca al posto tuo fino alla fine della partita (mosse e cubo, livello Extreme), utile per esempio quando sei bloccato sulla barra o nel bear-off; «Fermati: gioco io» ti ridà il controllo. Le sue decisioni sono segnate con 🤖 e non contano negli errori né nel rating stimato; il risultato vale per l'Elo, che annota quante decisioni sono state automatiche.
-- Tutor: giudica ogni tua mossa e decisione di cubo (migliore / dubbia / errore / grave errore, con l'equity persa) e mostra la classifica delle mosse con la tua evidenziata.
-- Spiega perché la migliore è meglio, con differenze misurate tra le due posizioni (tiri che ti colpiscono, punti fatti o tenuti, blocco, colpi, tiri per fare un punto chiave al turno dopo, probabilità di gnubg).
-- Dopo la tua mossa il bot aspetta il tuo «via»: intanto tocchi le mosse in classifica e le vedi sulla tavola. A fine partita, riepilogo degli errori e tasso d'errore: toccando un errore lo rivedi sulla tavola com'era, con classifica e spiegazione.
-- Il contenuto di `gioca/` è distribuito con licenza GNU GPL v3, come GNU Backgammon (vedi `gioca/motore/LEGGIMI.md`).
-- **Analisi delle partite dal vivo** (`gioca/registra.html`, dalla scheda Giornata della Cassa): si inseriscono i dadi veri e le mosse di entrambi; a fine partita gnubg mostra errori, tasso d'errore e rating stimato di ciascuno, con la revisione mossa per mossa, e il risultato si aggiunge alla giornata (con il collegamento 📊 all'analisi). Le analisi restano nel dispositivo che ha registrato la partita (IndexedDB).
-- Test delle regole contro gnubg: `node gioca/test/confronto-gnubg.js 60`.
-- Prova delle spiegazioni su posizioni note: `node gioca/test/spiega-prova.js`.
-- Taratura dei livelli (qualche minuto): `node gioca/test/taratura-livelli.js 250`.
+- **Analisi delle partite dal vivo**: dalla scheda Giornata, «Registra e analizza una partita» apre `registra.html` del Tutor. Si inseriscono i dadi veri e le mosse di entrambi; a fine partita gnubg mostra errori, tasso d'errore e rating stimato di ciascuno, e il risultato si aggiunge alla giornata (con il collegamento 📊 all'analisi). Le analisi restano nel dispositivo che ha registrato la partita (IndexedDB) e, se la Cassa è collegata a GitHub, vanno anche in `analisi/<id>.json` nel repo privato.
+- Il registratore legge e scrive i dati della Cassa nello stesso `localStorage` (giornate, stato della sincronizzazione, token): funziona perché Cassa e Tutor hanno la stessa origine, `csdelvai-git.github.io`. Non dare a uno solo dei due un dominio personalizzato. Per lo stesso motivo il service worker della Cassa tocca solo le cache `bg-cassa-…`.
+- `gioca/` contiene solo i reindirizzamenti dal vecchio indirizzo del Tutor (`/backgammon/gioca/`), compreso un service worker che toglie quello vecchio.
+- Prova in locale di Cassa e Tutor insieme, agli stessi indirizzi di GitHub Pages: configurazione `pages` in `.claude/launch.json` (serve questa cartella come `/backgammon/` e `../Backgammon_Tutor` come `/backgammon-tutor/`, su <http://localhost:8768/backgammon/>).
